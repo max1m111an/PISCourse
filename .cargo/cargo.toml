@@ -1,0 +1,16 @@
+[target.wasm32-unknown-unknown]
+rustflags = [
+  "--cfg",
+  "erase_components",
+]
+
+[package.metadata.leptos]
+lib-profile-release = "wasm-release"
+
+# bin size reduction
+#[unstable]
+#build-std = ["std", "panic_abort", "core", "alloc"]
+#
+#[build]
+#rustflags = ["-Zunstable-options", "-Cpanic=immediate-abort", "--cfg=has_std"]
+#target = "x86_64-unknown-linux-gnu"

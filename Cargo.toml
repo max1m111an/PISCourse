@@ -4,26 +4,28 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-axum = "0.8.9"
-cargo-leptos = "0.3.12"
-leptos = { version = "0.8.23", features = ["csr"] }
-leptos_axum = "0.8.10"
-leptos_router = "0.8.17"
-runtime-tokio = "0.0.0"
-serde = "1.0.229"
-sqlx = "0.9.1"
-tokio = "1.54.1"
+leptos = { version = "0.8.23", features = [] }
+leptos_router = { version = "0.8.17", features = [] }
+serde = { version = "1.0.229", features = ["derive"] }
 wasm-bindgen = "0.2.130"
 
-# use your own native target
-[target.aarch64-apple-darwin]
-rustflags = [
-  "--cfg",
-  "erase_components",
+# SSR only
+axum = { version = "0.8.9", optional = true }
+leptos_axum = { version = "0.8.10", optional = true }
+tokio = { version = "1.54.1", features = ["full"], optional = true }
+sqlx = { version = "0.9.1", optional = true }
+
+[features]
+csr = [
+    "leptos/csr",
+    #"leptos_router",
 ]
 
-[target.wasm32-unknown-unknown]
-rustflags = [
-   "--cfg",
-   "erase_components",
+ssr = [
+    "dep:axum",
+    "dep:leptos_axum",
+    "dep:tokio",
+    "dep:sqlx",
+    "leptos/ssr",
+    "leptos_router/ssr",
 ]
