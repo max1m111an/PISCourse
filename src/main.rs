@@ -1,7 +1,8 @@
-use leptos::prelude::*;
+mod app;
+
+use app::App;
+use leptos::mount::mount_to_body;
 
 fn main() {
-    leptos::mount::mount_to_body(|| {
-        view! { <p>"Hello world!"</p> }
-    });
+    mount_to_body(App);
 }

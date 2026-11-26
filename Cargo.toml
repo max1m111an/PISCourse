@@ -5,3 +5,16 @@ edition = "2024"
 
 [dependencies]
 leptos = { version = "0.8.23", features = ["csr"] }
+
+# use your own native target
+[target.aarch64-apple-darwin]
+rustflags = [
+  "--cfg",
+  "erase_components",
+]
+
+[target.wasm32-unknown-unknown]
+rustflags = [
+   "--cfg",
+   "erase_components",
+]
